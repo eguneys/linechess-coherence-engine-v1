@@ -55,12 +55,15 @@ export class ErrorFetchingUsername extends Error {
 export async function serve_username_query(username_query: string) {
 
     let username
+    /*
     try {
         username = await lichess_api.fetch_username(username_query)
     } catch (e) {
-        console.log(e)
         throw new ErrorFetchingUsername(username_query)
     }
+        */
+
+    username = username_query
 
     let games = await qpj_manager.search_username(username)
 
