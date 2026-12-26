@@ -8,7 +8,7 @@ export function init_analytics_routes(router: Router) {
         let query_username = req.query.username
 
         if (typeof query_username !== 'string' || query_username.length < 3) {
-            res.status(400).send({error: 'Bad username'})
+            res.status(400).send({ error: 'Bad username' })
             return
         }
 
@@ -17,11 +17,12 @@ export function init_analytics_routes(router: Router) {
             res.send({ ...result })
         } catch (error) {
             if (error instanceof ErrorFetchingUsername) {
+                console.log(error)
                 res.status(404).send({ error: 'Username not found' })
             } else if (error instanceof FetchGamesSinceError) {
-                res.status(500).send({ error: 'Error fetching games'})
+                res.status(500).send({ error: 'Error fetching games' })
             } else {
-                res.status(500).send({ error: 'Internal server error'})
+                res.status(500).send({ error: 'Internal server error' })
             }
         }
     })
