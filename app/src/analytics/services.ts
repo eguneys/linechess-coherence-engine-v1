@@ -7,7 +7,7 @@ import { DivergedGame } from "./types.js";
 import { get_lines_db_version } from '../sync/db_layer.js'
 
 
-export class FetchGamesSinceError extends Error {}
+export class FetchGamesSinceError extends Error { }
 
 let lichess_api = create_lichess_agent()
 let aggregator_cache = make_game_aggregator_cache()
@@ -58,9 +58,10 @@ export async function serve_username_query(username_query: string) {
     try {
         username = await lichess_api.fetch_username(username_query)
     } catch (e) {
+        console.log(e)
         throw new ErrorFetchingUsername(username_query)
     }
-    
+
     let games = await qpj_manager.search_username(username)
 
     return {
